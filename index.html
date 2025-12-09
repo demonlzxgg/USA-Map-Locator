@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美国地址地图定位器</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="map-styles.css" />
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="title">USA Map Locator</h1>
+            <p class="subtitle">输入地址，在精美的动画中定位美国各州位置</p>
+        </header>
+
+        <div class="search-section">
+            <div class="search-box">
+                <input
+                    type="text"
+                    id="addressInput"
+                    placeholder="输入美国地址（例如：1600 Pennsylvania Avenue, Washington, DC）"
+                    class="address-input"
+                />
+                <button id="searchButton" class="search-button">
+                    <span class="button-text">定位地址</span>
+                    <span class="spinner"></span>
+                </button>
+            </div>
+        </div>
+
+        <div class="map-container">
+            <div id="map" class="map"></div>
+
+            <div id="stateInfo" class="state-info">
+                <div class="info-content">
+                    <h3 id="stateName" class="state-name"></h3>
+                    <p id="addressText" class="address-text"></p>
+                    <div id="coordinates" class="coordinates"></div>
+                </div>
+            </div>
+
+            <div id="loadingOverlay" class="loading-overlay">
+                <div class="loading-content">
+                    <div class="pulse"></div>
+                    <p>正在定位地址...</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h3>使用说明：</h3>
+            <ul>
+                <li>在输入框中输入美国地址（支持街道、城市、州或邮政编码）</li>
+                <li>点击"定位地址"或按回车键开始搜索</li>
+                <li>地图将自动定位并高亮显示地址所在的州</li>
+                <li>可以拖动、缩放地图进行交互操作</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
